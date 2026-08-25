@@ -1,0 +1,384 @@
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Halaman komunitas Discord Aurora Indonesia.">
+    <title>Discord Community</title>
+    <style>
+        :root {
+            --bg: #11121a;
+            --surface: #1c1e2b;
+            --text: #f4f5fb;
+            --muted: #b7b9c9;
+            --brand: #5865f2;
+            --cyan: #65d8ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at 10% 10%, #29315e 0, transparent 28rem), radial-gradient(circle at 90% 20%, #193d52 0, transparent 25rem), var(--bg);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 0;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 850;
+            letter-spacing: .4px;
+        }
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            color: var(--muted);
+            font-size: .94rem;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hero {
+            min-height: 560px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 42px;
+            padding: 54px 0 88px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 700px;
+            font-size: clamp(2.8rem, 7vw, 5.6rem);
+            line-height: .98;
+            letter-spacing: -.06em;
+            margin: 14px 0 22px;
+        }
+
+        .lead {
+            max-width: 590px;
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin: 0 0 32px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 22px;
+            border-radius: 12px;
+            font-weight: 750;
+            transition: transform .2s, background .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary {
+            background: var(--brand);
+        }
+
+        .primary:hover {
+            background: #6975ff;
+        }
+
+        .secondary {
+            border: 1px solid #44475d;
+            color: #dde0ed;
+        }
+
+        .server-card {
+            background: linear-gradient(145deg, rgba(43, 47, 71, .96), rgba(24, 26, 39, .95));
+            border: 1px solid #454a6b;
+            padding: 28px;
+            border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .32);
+            transform: rotate(2deg);
+        }
+
+        .server-icon {
+            width: 70px;
+            height: 70px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--brand), #9b5cf6);
+            border-radius: 22px;
+            font-size: 2rem;
+        }
+
+        .server-card h2 {
+            margin: 20px 0 2px;
+            font-size: 1.5rem;
+        }
+
+        .server-card p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .online {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d7d9e7;
+            font-size: .9rem;
+            margin-top: 22px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            background: #44d181;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #44d181;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding-top: 22px;
+            margin-top: 22px;
+            border-top: 1px solid #41445c;
+            gap: 12px;
+        }
+
+        .stats b {
+            display: block;
+            font-size: 1.3rem;
+        }
+
+        .stats span {
+            color: var(--muted);
+            font-size: .78rem;
+        }
+
+        section {
+            padding: 88px 0;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            line-height: 1.05;
+            letter-spacing: -.04em;
+            margin: 10px 0 38px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature {
+            background: rgba(29, 31, 45, .72);
+            border: 1px solid #373a52;
+            border-radius: 18px;
+            padding: 26px;
+        }
+
+        .feature i {
+            font-style: normal;
+            font-size: 1.65rem;
+        }
+
+        .feature h3 {
+            margin: 15px 0 7px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            margin: 0;
+            font-size: .93rem;
+        }
+
+        .rules {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+            border-top: 1px solid #303348;
+        }
+
+        .rules p {
+            color: var(--muted);
+        }
+
+        .rule-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .rule {
+            padding: 17px 20px;
+            border-radius: 12px;
+            background: #1b1d2a;
+            color: #d7d9e7;
+        }
+
+        .rule b {
+            color: var(--cyan);
+            margin-right: 12px;
+        }
+
+        footer {
+            border-top: 1px solid #303348;
+            color: var(--muted);
+            font-size: .9rem;
+            padding: 28px 0 42px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        @media (max-width: 760px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero,
+            .rules {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 35px;
+                gap: 28px;
+            }
+
+            .server-card {
+                transform: none;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 58px 0;
+            }
+
+            footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <a class="logo" href="#beranda">MidNight<span>.</span></a>
+            <div class="nav-links"><a href="#tentang">Tentang</a><a href="#aturan">Aturan</a><a
+                    href="#gabung"></a></div>
+            <a class="button primary" href="https://discord.gg/y2v39ufTR" target="_blank" rel="noreferrer">Masuk Discord</a>
+        </nav>
+        <main id="beranda">
+            <div class="hero">
+                <div>
+                    <div class="eyebrow">Komunitas Indonesia</div>
+                    <h1>Tempat seru untuk bertemu, bermain, dan bertumbuh.</h1>
+                    <p class="lead">MidNight adalah rumah bagi orang yang gabut, bermain sama teman-teman baru. Masuk, ikut
+                        obrolan, dan temukan teman mu.</p>
+                    <div class="actions" id="gabung">
+                        <!-- Ganti tautan di bawah dengan link invite server Discord Anda. -->
+                        <a class="button primary" href="https://discord.gg/y2v39ufTR" target="_blank" rel="noreferrer"> Gabung
+                            Server</a>
+                        <a class="button secondary" href="#aturan">Lihat aturan</a>
+                    </div>
+                </div>
+                <aside class="server-card" aria-label="Ringkasan server">
+                    <div class="server-icon">⚒</div> 
+                    <h2>MidNight</h2>
+                    <p>Gaming · Hangout · MEME</p>
+                    <div class="online"><span class="dot"></span> 12 anggota sedang online</div>
+                    <div class="stats">
+                        <div><b>68</b><span>Anggota</span></div>
+                        <div><b>24/7</b><span>Aktivitas</span></div>
+                        <div><b>18+</b><span>Channel</span></div>
+                    </div>
+                </aside>
+            </div>
+
+            <section id="tentang">
+                <div class="eyebrow">Yang ada di sini</div>
+                <h2 class="section-title">Lebih dari sekadar server.</h2>
+                <div class="features">
+                    <article class="feature"><i>🎮</i>
+                        <h3>Main bareng</h3>
+                        <p>Cari party, mabar santai, atau ikut event kompetitif bersama komunitas.</p>
+                    </article>
+                    <article class="feature"><i>🎙️</i>
+                        <h3>Voice hangout</h3>
+                        <p>Masuk voice channel kapan saja untuk ngobrol, musik, dan sesi malam.</p>
+                    </article>
+                    <article class="feature"><i>✨</i>
+                        <h3>Story Telling</h3>
+                        <p>menceritakan pengalaman di malam hari bersama anggota MidNight</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="rules" id="aturan">
+                <div>
+                    <div class="eyebrow">Aman & nyaman</div>
+                    <h2 class="section-title">Aturan singkat kami.</h2>
+                    <p>Kami menjaga MidNight tetap jadi ruang yang ramah untuk semua orang. Pelanggaran dapat ditindak
+                        oleh tim moderator.</p>
+                </div>
+                <div class="rule-list">
+                    <div class="rule"><b>01</b> Saling menghormati, tanpa diskriminasi atau perundungan.</div>
+                    <div class="rule"><b>02</b> Hindari spam, promosi tanpa izin, dan konten NSFW.</div>
+                    <div class="rule"><b>03</b> Gunakan channel sesuai topiknya dan ikuti arahan moderator.</div>
+                    <div class="rule"><b>04</b> Have fun — jadilah bagian dari komunitas yang positif.</div>
+                </div>
+            </section>
+        </main>
+        <footer><span>© 2026 Botak. Dibuat untuk komunitas.</span><span>Discord Community</span>
+        </footer>
+    </div>
+</body>
+
+</html>
